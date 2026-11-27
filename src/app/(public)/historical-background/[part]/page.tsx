@@ -3,8 +3,24 @@ import Image from 'next/image';
 import { Suspense } from 'react';
 import { FAMILY_BACKGROUND_INSERTS } from '@/lib/about-content';
 import { SectionPageShell } from '@/components/public/SectionPageShell';
+import type { Metadata } from 'next';
+import { SEO } from '@/lib/page-seo';
+import { pageMeta } from '@/lib/seo';
+import { JsonLd, breadcrumbJsonLd } from '@/components/public/JsonLd';
+import { getSiteUrl } from '@/lib/site-url';
+
 
 const PARTS: Record<string, number> = { '1': 0, '2': 1 };
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ part: string }>;
+}): Promise<Metadata> {
+  const { part } = await params;
+  if (PARTS[part] === undefined) return {};
+  return pageMeta({ ...(part === '1' ? SEO.history1 : SEO.history2), path: `/historical-background/${part}` });
+}
 
 export default async function HistoricalBackgroundPage({
   params,
@@ -18,6 +34,12 @@ export default async function HistoricalBackgroundPage({
   const insert = FAMILY_BACKGROUND_INSERTS[index];
 
   return (
+    <>
+    <JsonLd
+      data={breadcrumbJsonLd(getSiteUrl(), [
+        { name: `Historical Family Background ${part}`, path: `/historical-background/${part}` },
+      ])}
+    />
     <Suspense fallback={null}>
       <SectionPageShell>
         <div className="max-w-md mx-auto text-center px-1">
@@ -73,5 +95,6 @@ export default async function HistoricalBackgroundPage({
         </div>
       </SectionPageShell>
     </Suspense>
+    </>
   );
 }

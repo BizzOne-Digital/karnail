@@ -4,21 +4,29 @@ import { serverPublicApi } from '@/services/server-public-api';
 import { SectionPageShell } from '@/components/public/SectionPageShell';
 import { GALLERY_PROMO } from '@/lib/about-content';
 import { formatDate } from '@/lib/utils';
+import { SEO } from '@/lib/page-seo';
+import { pageMeta } from '@/lib/seo';
+import { JsonLd, breadcrumbJsonLd } from '@/components/public/JsonLd';
+import { getSiteUrl } from '@/lib/site-url';
+
 
 export async function generateMetadata(): Promise<Metadata> {
-  return { title: 'Author Blogs' };
+  return pageMeta({ ...SEO.blog, path: '/blog' });
 }
 
 export default async function BlogPage() {
-  const blogsRes = await serverPublicApi.getBlogs({ limit: 20 });
+  const blogsRes = await serverPublicApi.getBlogs({ limit: 20 }).catch(() => ({ data: [] as Awaited<ReturnType<typeof serverPublicApi.getBlogs>>["data"] }));
   const blogs = blogsRes.data;
 
   return (
+    <>
+    <JsonLd data={breadcrumbJsonLd(getSiteUrl(), [{ name: 'Author Blog', path: '/blog' }])} />
     <SectionPageShell>
       <header className="text-center mb-6">
-        <h1 className="font-display text-lg sm:text-xl text-artist-crimson font-bold leading-snug px-1">
+        <h1 className="sr-only">Author Blog: Writing, Art and Murals by Sukh D. H. Khokhar</h1>
+        <h2 className="font-display text-lg sm:text-xl text-artist-crimson font-bold leading-snug px-1">
           {GALLERY_PROMO.title}
-        </h1>
+        </h2>
         <p className="mt-2 max-w-2xl mx-auto text-center text-sm sm:text-[15px] font-bold text-artist-crimson text-justify sm:text-center">
           <a href={GALLERY_PROMO.artPalUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
             {GALLERY_PROMO.subtitle}
@@ -61,5 +69,6 @@ export default async function BlogPage() {
         )}
       </section>
     </SectionPageShell>
+    </>
   );
 }

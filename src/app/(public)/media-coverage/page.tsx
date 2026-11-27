@@ -2,16 +2,20 @@ import { Metadata } from 'next';
 import { MediaCoverageFigure } from '@/components/public/MediaCoverageFigure';
 import { SectionPageShell } from '@/components/public/SectionPageShell';
 import { MEDIA_COVERAGE_INSERTS } from '@/lib/media-coverage';
+import { SEO } from '@/lib/page-seo';
+import { pageMeta } from '@/lib/seo';
+import { JsonLd, breadcrumbJsonLd } from '@/components/public/JsonLd';
+import { getSiteUrl } from '@/lib/site-url';
 
-export const metadata: Metadata = {
-  title: 'Media Coverage',
-  description: 'Press and media coverage featuring Sukh D. H. Khokhar.',
-};
+
+export const metadata: Metadata = pageMeta({ ...SEO.media, path: '/media-coverage' });
 
 export default function MediaCoveragePage() {
   const inserts = MEDIA_COVERAGE_INSERTS;
 
   return (
+    <>
+    <JsonLd data={breadcrumbJsonLd(getSiteUrl(), [{ name: 'Media Coverage', path: '/media-coverage' }])} />
     <SectionPageShell>
       <header className="text-center mb-6">
         <p className="text-[10px] tracking-[0.25em] uppercase text-artist-crimson font-bold mb-2">
@@ -34,5 +38,6 @@ export default function MediaCoveragePage() {
         </div>
       )}
     </SectionPageShell>
+    </>
   );
 }

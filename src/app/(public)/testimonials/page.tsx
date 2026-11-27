@@ -3,9 +3,14 @@ import { serverPublicApi } from '@/services/server-public-api';
 import { SectionHero } from '@/components/public/SectionHero';
 import { Button } from '@/components/ui/Button';
 import { CelebrityReviewsMarquee } from '@/components/public/testimonials/CelebrityReviewsMarquee';
+import { SEO } from '@/lib/page-seo';
+import { pageMeta } from '@/lib/seo';
+import { JsonLd, breadcrumbJsonLd } from '@/components/public/JsonLd';
+import { getSiteUrl } from '@/lib/site-url';
+
 
 export async function generateMetadata(): Promise<Metadata> {
-  return { title: 'Book Reviews & Testimonials' };
+  return pageMeta({ ...SEO.testimonials, path: '/testimonials' });
 }
 
 export default async function TestimonialsPage() {
@@ -18,6 +23,7 @@ export default async function TestimonialsPage() {
 
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd(getSiteUrl(), [{ name: 'Book Reviews & Testimonials', path: '/testimonials' }])} />
       <SectionHero
         eyebrow={hero?.eyebrow || 'Testimonials'}
         heading={hero?.heading || 'Comments from Celebrities'}

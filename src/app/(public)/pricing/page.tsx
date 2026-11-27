@@ -2,9 +2,14 @@ import { Metadata } from 'next';
 import { serverPublicApi } from '@/services/server-public-api';
 import { SectionHero } from '@/components/public/SectionHero';
 import { Button } from '@/components/ui/Button';
+import { SEO } from '@/lib/page-seo';
+import { pageMeta } from '@/lib/seo';
+import { JsonLd, breadcrumbJsonLd } from '@/components/public/JsonLd';
+import { getSiteUrl } from '@/lib/site-url';
+
 
 export async function generateMetadata(): Promise<Metadata> {
-  return { title: 'Pricing' };
+  return pageMeta({ ...SEO.pricing, path: '/pricing' });
 }
 
 export default async function PricingPage() {
@@ -17,6 +22,7 @@ export default async function PricingPage() {
 
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd(getSiteUrl(), [{ name: 'Pricing', path: '/pricing' }])} />
       <SectionHero
         eyebrow="Pricing"
         heading={pricing.heroHeading || hero?.heading || 'Artwork Pricing'}

@@ -18,8 +18,7 @@ export function SplitText({ text, className, delay = 0, mode = 'words', as: Tag 
   const parts = mode === 'words' ? text.split(' ') : text.split('');
 
   return (
-    <Tag ref={ref} className={cn('overflow-hidden break-words [overflow-wrap:anywhere]', className)} aria-label={text}>
-      <span className="sr-only">{text}</span>
+    <Tag ref={ref} className={cn('overflow-hidden break-words [overflow-wrap:anywhere]', className)}>
       {parts.map((part, i) => (
         <span key={i} className="inline-block overflow-hidden">
           <motion.span

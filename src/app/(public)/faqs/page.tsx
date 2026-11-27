@@ -3,9 +3,14 @@ import { serverPublicApi } from '@/services/server-public-api';
 import { SectionHero } from '@/components/public/SectionHero';
 import { FAQAccordion } from '@/components/public/FAQAccordion';
 import { Button } from '@/components/ui/Button';
+import { SEO } from '@/lib/page-seo';
+import { pageMeta } from '@/lib/seo';
+import { JsonLd, breadcrumbJsonLd } from '@/components/public/JsonLd';
+import { getSiteUrl } from '@/lib/site-url';
+
 
 export async function generateMetadata(): Promise<Metadata> {
-  return { title: 'FAQs' };
+  return pageMeta({ ...SEO.faqs, path: '/faqs' });
 }
 
 export default async function FAQsPage() {
@@ -16,8 +21,21 @@ export default async function FAQsPage() {
 
   const hero = page?.sections?.find((s) => s.sectionKey === 'hero');
 
+  const siteUrl = getSiteUrl();
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.question,
+      acceptedAnswer: { '@type': 'Answer', text: f.answer },
+    })),
+  };
+
   return (
     <>
+      {faqs.length > 0 && <JsonLd data={faqSchema} />}
+      <JsonLd data={breadcrumbJsonLd(siteUrl, [{ name: 'FAQs', path: '/faqs' }])} />
       <SectionHero
         eyebrow={hero?.eyebrow || 'FAQs'}
         heading={hero?.heading || 'Frequently Asked Questions'}

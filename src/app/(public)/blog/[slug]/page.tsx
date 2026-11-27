@@ -5,6 +5,9 @@ import Link from 'next/link';
 import { serverPublicApi } from '@/services/server-public-api';
 import { resolveBlogHeroImage } from '@/lib/blog-heroes';
 import { formatDate, getImageUrl } from '@/lib/utils';
+import { JsonLd, breadcrumbJsonLd } from '@/components/public/JsonLd';
+import { getSiteUrl } from '@/lib/site-url';
+import { pageMeta } from '@/lib/seo';
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -14,7 +17,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   try {
     const { slug } = await params;
     const blog = await serverPublicApi.getBlog(slug);
-    return { title: blog.seoTitle || blog.title, description: blog.seoDescription || blog.excerpt };
+    const heroSrc = resolveBlogHeroImage(blog.slug, blog.heroImage);
+    const meta = pageMeta({
+      title: blog.seoTitle || `${blog.title} | Sukh Khokhar`,
+      description: blog.seoDescription || blog.excerpt,
+      path: `/blog/${blog.slug}`,
+      image: heroSrc ? { url: getImageUrl(heroSrc), alt: blog.title } : undefined,
+    });
+    return { ...meta, openGraph: { ...meta.openGraph, type: 'article' } };
   } catch {
     return { title: 'Journal' };
   }
@@ -31,8 +41,30 @@ export default async function BlogDetailPage({ params }: Props) {
 
   const heroSrc = resolveBlogHeroImage(blog.slug, blog.heroImage);
 
+  const siteUrl = getSiteUrl();
+  const postUrl = `${siteUrl}/blog/${blog.slug}`;
+  const heroUrl = heroSrc ? new URL(getImageUrl(heroSrc), siteUrl).toString() : undefined;
+  const blogPosting = {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: blog.title,
+    description: blog.seoDescription || blog.excerpt,
+    datePublished: new Date(blog.publishDate).toISOString(),
+    author: { '@type': 'Person', name: blog.author || 'Sukh D. H. Khokhar', url: `${siteUrl}/#person` },
+    publisher: { '@id': `${siteUrl}/#person` },
+    mainEntityOfPage: postUrl,
+    ...(heroUrl ? { image: heroUrl } : {}),
+  };
+
   return (
     <article>
+      <JsonLd data={blogPosting} />
+      <JsonLd
+        data={breadcrumbJsonLd(siteUrl, [
+          { name: 'Author Blog', path: '/blog' },
+          { name: blog.title, path: `/blog/${blog.slug}` },
+        ])}
+      />
       <div className="relative h-[50vh] min-h-[400px]">
         {heroSrc && (
           <Image src={getImageUrl(heroSrc)} alt={blog.title} fill className="object-cover" priority />

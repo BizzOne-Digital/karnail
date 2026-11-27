@@ -4,14 +4,14 @@ import { serverPublicApi } from '@/services/server-public-api';
 import { SectionPageShell } from '@/components/public/SectionPageShell';
 import { ContactForm } from '@/components/forms/ContactForm';
 import { CONTACT_LINKS } from '@/lib/contact-info';
+import { SEO } from '@/lib/page-seo';
+import { pageMeta } from '@/lib/seo';
+import { JsonLd, breadcrumbJsonLd } from '@/components/public/JsonLd';
+import { getSiteUrl } from '@/lib/site-url';
+
 
 export async function generateMetadata(): Promise<Metadata> {
-  return {
-    title: { absolute: 'Contact Sukh Khokhar | Calgary Writer & Mural Artist' },
-    description:
-      'Get in touch with Calgary mystery writer and mural artist Sukh D. H. Khokhar about books, murals and events.',
-    alternates: { canonical: '/contact' },
-  };
+  return pageMeta({ ...SEO.contact, path: '/contact' });
 }
 
 export default async function ContactPage() {
@@ -25,6 +25,8 @@ export default async function ContactPage() {
   const authorWebsite = CONTACT_LINKS.mysteryOfTheRose;
 
   return (
+    <>
+    <JsonLd data={breadcrumbJsonLd(getSiteUrl(), [{ name: 'Contact', path: '/contact' }])} />
     <SectionPageShell showRose={false}>
       <header className="text-center mb-5">
         <p className="text-[10px] tracking-[0.25em] uppercase text-artist-crimson font-bold mb-2">
@@ -81,5 +83,6 @@ export default async function ContactPage() {
       </div>
 
     </SectionPageShell>
+    </>
   );
 }
