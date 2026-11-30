@@ -25,6 +25,7 @@ import type {
   BlogPost as BlogPostType,
   Product as ProductType,
 } from '@/types';
+import { STATIC_ARTICLES, getStaticArticle } from '@/lib/static-articles';
 
 function toPlain<T>(value: unknown): T {
   return JSON.parse(JSON.stringify(value)) as T;
@@ -133,27 +134,43 @@ export async function getPublicPricing(): Promise<PricingContentType> {
 }
 
 export async function getPublicBlogs(params?: Record<string, string | number | boolean | undefined>) {
-  await db();
   const { page, limit, skip } = parsePagination(params);
-  const filter: Record<string, unknown> = { isPublished: true };
-  if (params?.featured === true || params?.featured === 'true') filter.isFeatured = true;
+  const featuredOnly = params?.featured === true || params?.featured === 'true';
 
-  const [data, total] = await Promise.all([
-    BlogPost.find(filter).sort('-publishDate').skip(skip).limit(limit).lean(),
-    BlogPost.countDocuments(filter),
-  ]);
+  let dbPosts: BlogPostType[] = [];
+  try {
+    await db();
+    const filter: Record<string, unknown> = { isPublished: true };
+    if (featuredOnly) filter.isFeatured = true;
+    dbPosts = toPlain<BlogPostType[]>(await BlogPost.find(filter).sort('-publishDate').lean());
+  } catch {
+    // Database unavailable: fall back to the code-based articles only.
+  }
+
+  // Code-based articles are added unless a CMS post already uses the same slug.
+  const known = new Set(dbPosts.map((p) => p.slug));
+  const extra = featuredOnly ? [] : STATIC_ARTICLES.filter((a) => !known.has(a.slug));
+  const all = [...dbPosts, ...extra].sort(
+    (a, b) => new Date(b.publishDate).getTime() - new Date(a.publishDate).getTime()
+  );
 
   return {
-    data: toPlain<BlogPostType[]>(data),
-    pagination: { page, limit, total, totalPages: Math.ceil(total / limit) },
+    data: all.slice(skip, skip + limit),
+    pagination: { page, limit, total: all.length, totalPages: Math.ceil(all.length / limit) },
   };
 }
 
 export async function getPublicBlog(slug: string): Promise<BlogPostType> {
-  await db();
-  const blog = await BlogPost.findOne({ slug, isPublished: true }).lean();
-  if (!blog) throw new Error('Blog post not found');
-  return toPlain(blog);
+  try {
+    await db();
+    const blog = await BlogPost.findOne({ slug, isPublished: true }).lean();
+    if (blog) return toPlain(blog);
+  } catch {
+    // Database unavailable: try the code-based articles.
+  }
+  const article = getStaticArticle(slug);
+  if (!article) throw new Error('Blog post not found');
+  return article;
 }
 
 export async function getPublicProducts(params?: Record<string, string | number | boolean | undefined>) {

@@ -13,7 +13,7 @@ const GALLERY_SEO = [SEO.gallery1, SEO.gallery2, SEO.gallery3, SEO.gallery4];
 
 export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
   const n = Math.min(4, Math.max(1, parseInt(firstParam(await searchParams, 'g') || '1', 10) || 1));
-  return pageMeta({ ...GALLERY_SEO[n - 1], path: n === 1 ? '/gallery' : `/gallery?g=${n}` });
+  return pageMeta({ ...GALLERY_SEO[n - 1], path: '/gallery' });
 }
 
 export default async function GalleryPage({ searchParams }: Props) {

@@ -12,7 +12,7 @@ type Props = { searchParams: Promise<Record<string, string | string[] | undefine
 export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
   const tab = firstParam(await searchParams, 'tab');
   if (tab === 'reviews') {
-    return pageMeta({ ...SEO.aboutReviews, path: '/about?tab=reviews' });
+    return pageMeta({ ...SEO.aboutReviews, path: '/about' });
   }
   // Default tab and ?tab=statement show the same content: one canonical URL.
   return pageMeta({ ...SEO.about, path: '/about' });
