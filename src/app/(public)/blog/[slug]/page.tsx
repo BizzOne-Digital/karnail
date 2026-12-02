@@ -67,6 +67,21 @@ export default async function BlogDetailPage({ params }: Props) {
   return (
     <article>
       <JsonLd data={blogPosting} />
+      {article?.howTo && (
+        <JsonLd
+          data={{
+            '@context': 'https://schema.org',
+            '@type': 'HowTo',
+            name: article.howTo.name,
+            step: article.howTo.steps.map((st, i) => ({
+              '@type': 'HowToStep',
+              position: i + 1,
+              name: st.name,
+              text: st.text,
+            })),
+          }}
+        />
+      )}
       {faqs.length > 0 && (
         <JsonLd
           data={{

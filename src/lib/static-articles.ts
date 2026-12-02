@@ -8,9 +8,11 @@ import type { BlogPost } from '@/types';
 export interface StaticArticle extends BlogPost {
   dateModified: string;
   faqs: { question: string; answer: string }[];
+  howTo?: { name: string; steps: { name: string; text: string }[] };
 }
 
 const PUBLISHED = '2026-11-30T09:00:00.000Z';
+const PUBLISHED_2 = '2026-12-03T09:00:00.000Z';
 
 export const STATIC_ARTICLES: StaticArticle[] = [
   {
@@ -112,7 +114,7 @@ export const STATIC_ARTICLES: StaticArticle[] = [
 <li>Your timeline and rough budget.</li>
 <li>Whether you need building or landlord permission.</li>
 </ul>
-<p><strong>Work with a Calgary mural artist.</strong> Sukh D. H. Khokhar is a multimedia mural artist and illustrator based in Calgary whose work is rooted in spiritual consciousness and the beauty of nature. Browse paintings and murals in the <a href="/gallery">Gallery</a>, read the <a href="/about">artist statement</a>, or send a message through the <a href="/contact">Contact page for custom mural enquiries</a>.</p>
+<p><strong>Work with a Calgary mural artist.</strong> Sukh D. H. Khokhar is a multimedia mural artist and illustrator based in Calgary whose work is rooted in spiritual consciousness and the beauty of nature. Browse paintings and murals in the <a href="/gallery">Gallery</a>, read the <a href="/about">artist statement</a>, or send a message through the <a href="/contact">Contact page for custom mural enquiries</a>. For the full process, read <a href="/blog/how-to-commission-a-custom-mural">How to Commission a Custom Mural: A Step-by-Step Guide</a>.</p>
 
 <h2>Frequently asked questions</h2>
 <h3>What is a mural in simple words?</h3>
@@ -231,6 +233,156 @@ export const STATIC_ARTICLES: StaticArticle[] = [
 <p>Often yes for private readings, but if you plan to print or publish the text, check the copyright first. Public-domain poems are the safest choice.</p>
 
 <p><small>Sources used for poem details: poetry collections and guides from LoveToKnow, Legacy, Reader’s Digest and Bustle, plus the public-domain texts of the poems named. Book details are from sukhkhokhar.com/books.</small></p>
+`,
+  },
+  {
+    _id: 'static-how-to-commission-a-custom-mural',
+    slug: 'how-to-commission-a-custom-mural',
+    title: 'How to Commission a Custom Mural: A Step-by-Step Guide for Homes and Businesses',
+    excerpt:
+      'Thinking of a custom mural? Learn how to commission one step by step: choosing an artist, wall prep, design approval, timeline, cost factors and a checklist.',
+    author: 'Sukh D. H. Khokhar',
+    heroImage: '/blog/murals-bringing-art-to-life.jpg',
+    categories: ['Murals', 'Author Blog'],
+    tags: ['how to commission a mural', 'custom mural', 'mural artist Calgary', 'hire a muralist'],
+    publishDate: PUBLISHED_2,
+    dateModified: PUBLISHED_2,
+    isPublished: true,
+    isFeatured: false,
+    readingTime: 9,
+    seoTitle: 'How to Commission a Custom Mural: A Step-by-Step Guide',
+    seoDescription:
+      'Thinking of a custom mural? Learn how to commission one step by step: choosing an artist, wall prep, design approval, timeline, cost factors and a checklist.',
+    howTo: {
+      name: 'How to commission a custom mural',
+      steps: [
+        { name: 'Know what you want to feel', text: 'Start with the feeling you want, such as calm, joyful, spiritual, bold or nostalgic. Collect reference images of colours, scenes or styles you like and note the kind of space.' },
+        { name: 'Choose the right artist', text: 'Look at the artist’s past work, read their artist statement, ask to see finished murals and check they have worked on similar walls.' },
+        { name: 'Share the practical details', text: 'Gather the wall size, interior or exterior, wall material and condition, lighting, timeline, budget range and any permission needed.' },
+        { name: 'Review the design before painting starts', text: 'Review the sketch or digital mock-up, give feedback on colours, scale and details, and approve the final design in writing before painting begins.' },
+        { name: 'Prepare the wall', text: 'Clean the surface, repair cracks and holes, sand rough spots and apply a primer. Agree who is responsible for each part.' },
+        { name: 'Understand how painting happens', text: 'The design is transferred to the wall, large areas of colour are blocked in, then detail is layered and a protective finish is applied.' },
+        { name: 'Finish, care and sign-off', text: 'Walk through the finished mural with the artist, check it matches the approved design, ask for care instructions and sign off only when you are happy.' },
+      ],
+    },
+    faqs: [
+      { question: 'How do I commission a mural?', answer: 'Choose an artist whose style you like, share your wall details, goals and budget, review the design before painting begins, prepare the wall, and approve the finished work. The seven steps in this guide cover the full process.' },
+      { question: 'How long does it take to paint a custom mural?', answer: 'It depends on the size and complexity of the design, the wall preparation and the weather for exterior walls. Ask the artist for a schedule when you receive the quote.' },
+      { question: 'Do I need a design before I contact a mural artist?', answer: 'No. A few reference images and a clear idea of the mood are enough. The artist will prepare a design for your approval.' },
+      { question: 'Can a mural be painted in a rented home or condo?', answer: 'Often yes, but you should get written permission from the landlord or condo board first, and ask what happens to the mural when you move out.' },
+      { question: 'How do I care for a mural?', answer: 'Keep it away from harsh cleaning products and abrasive scrubbing, dust gently, and ask the artist for specific care instructions for the paint and finish used.' },
+      { question: 'What should I include in my first message to a mural artist?', answer: 'The wall size, whether it is inside or outside, the location, the mood or theme you want, your timeline and your budget range, plus a few photos of the wall.' },
+    ],
+    content: `
+<p>A blank wall is full of possibility. A custom mural can turn it into the first thing people notice: a landscape that opens up a small room, a story painted across a hallway, a calm spiritual image above a bed, or a bold piece that gives a restaurant its personality.</p>
+<p>But commissioning a mural for the first time can feel unfamiliar. How do you choose an artist? What should you decide before you call? How does the design get approved, and what does the wall need before painting begins? This guide walks you through the whole process in seven clear steps, with the questions to ask and a checklist you can use today. New to the topic? Start with <a href="/blog/what-is-a-mural">What Is a Mural? History, Types and Why Murals Matter</a>.</p>
+
+<h2>Why choose a custom mural?</h2>
+<ul>
+<li><strong>It is made for your space.</strong> The artwork is designed around the wall, the light and the room, not squeezed into a frame.</li>
+<li><strong>It tells your story.</strong> A mural can carry your values, your family history, or your brand.</li>
+<li><strong>It lasts.</strong> Painted well on a prepared surface, a mural becomes a long-term part of the building.</li>
+<li><strong>It is one of a kind.</strong> No one else has the same wall.</li>
+</ul>
+
+<h2>Step 1: Know what you want to feel</h2>
+<p>You do not need a finished idea. Start with the feeling you want: calm, joyful, spiritual, bold, nostalgic. Collect a few reference images of colours, scenes or styles you like, and a few you do not. Note the kind of space too: a child’s room, a meditation corner, a dining area, a retail wall, an office lobby.</p>
+
+<h2>Step 2: Choose the right artist</h2>
+<p>Look at the artist’s past work, and ask whether their style fits your vision. Murals vary widely: realistic, abstract, illustrative, mystical, decorative. A good match matters more than a low quote.</p>
+<ul>
+<li>Browse the artist’s <a href="/gallery">gallery of murals and paintings</a> for work similar to what you imagine.</li>
+<li>Read the <a href="/about">artist statement</a> to understand their themes and approach.</li>
+<li>Ask to see finished murals and, if possible, photos taken some time after completion.</li>
+<li>Check whether they have worked on walls of a similar type (interior, exterior, large, small).</li>
+</ul>
+<p>Sukh D. H. Khokhar is a multimedia mural artist and illustrator based in Calgary, Alberta. Her work is rooted in spiritual consciousness and the beauty of nature, with themes of balance, evolution and rebirth, and her stories weave together poetry, supernatural imagery and illustration.</p>
+
+<h2>Step 3: Share the practical details</h2>
+<p>Before the first conversation, gather the facts a muralist needs to give you a realistic plan:</p>
+<ul>
+<li><strong>Wall size (height and width):</strong> decides the amount of work and the design layout.</li>
+<li><strong>Interior or exterior:</strong> exterior walls need weather-resistant paint and sealing.</li>
+<li><strong>Wall material and condition:</strong> smooth drywall, brick, concrete and wood each need different preparation.</li>
+<li><strong>Lighting:</strong> natural and artificial light change how colours look.</li>
+<li><strong>Your timeline:</strong> helps the artist schedule the work.</li>
+<li><strong>Budget range:</strong> lets the artist propose a design that fits.</li>
+<li><strong>Permission:</strong> renters, condo owners and businesses may need approval from a landlord, board or the city for exterior or visible work.</li>
+</ul>
+
+<h2>Step 4: Review the design before painting starts</h2>
+<p>The artist usually prepares a sketch or a digital mock-up, sometimes placed over a photo of your wall so you can see the result. This is the moment to give feedback on colours, scale and details. Ask about:</p>
+<ul>
+<li>How many rounds of changes are included.</li>
+<li>Whether the final design needs your written approval before painting.</li>
+<li>Whether the mural will be painted directly on the wall or on panels that are then installed.</li>
+</ul>
+<p>A clear design approval protects both you and the artist.</p>
+
+<h2>Step 5: Prepare the wall</h2>
+<p>Good preparation is what makes a mural last. Depending on the wall, this can include cleaning off dust and grease, repairing cracks and holes, sanding rough spots, and applying a primer. Ask who is responsible for each part, and whether the artist or a separate painter will prepare the surface. Move furniture and cover floors if the work is indoors.</p>
+
+<h2>Step 6: Understand how painting happens</h2>
+<ul>
+<li><strong>Transfer.</strong> The design is scaled up onto the wall, often using a grid or projector.</li>
+<li><strong>Blocking in.</strong> Large areas of colour go on first.</li>
+<li><strong>Layering and detail.</strong> Shadows, highlights and fine features are built up in layers.</li>
+<li><strong>Protective finish.</strong> A clear coat can help protect the surface, especially in busy or exterior spaces.</li>
+</ul>
+<p>Ask how long the work will take, whether you can be at home during painting, and what to expect for odours or noise. Water-based paints are common for interiors.</p>
+
+<h2>Step 7: Finish, care and sign-off</h2>
+<p>Walk through the finished mural with the artist and check that it matches the approved design. Ask for care instructions: how to clean the wall, what to avoid, and who to contact if there is damage. Take photos in different light, and sign off only when you are happy.</p>
+
+<h2>What affects the cost of a mural?</h2>
+<p>Mural pricing varies widely, and a reliable number comes only from a quote for your wall. These are the main factors:</p>
+<ul>
+<li><strong>Size.</strong> A larger wall means more time and materials.</li>
+<li><strong>Complexity.</strong> Detailed scenes, portraits and realistic work take longer than simple shapes.</li>
+<li><strong>Surface preparation.</strong> Rough or damaged walls need more work first.</li>
+<li><strong>Location and access.</strong> High walls, scaffolding and travel add to the cost.</li>
+<li><strong>Materials and finish.</strong> Premium paints and protective coatings cost more.</li>
+<li><strong>Timeline.</strong> Rush jobs may cost more.</li>
+</ul>
+
+<h2>Questions to ask before you hire a mural artist</h2>
+<ul>
+<li>Can I see murals similar to what I want?</li>
+<li>What is included in the quote: design, wall prep, paint, protective finish, travel?</li>
+<li>How many design changes are included?</li>
+<li>How long will the project take, and when can it start?</li>
+<li>What deposit and payment schedule do you use?</li>
+<li>What happens if the weather or my schedule delays the work?</li>
+<li>How should I care for the mural afterwards?</li>
+</ul>
+
+<h2>Commission checklist</h2>
+<ul>
+<li>I know the mood I want, and I have a few reference images.</li>
+<li>I measured the wall and noted its material and condition.</li>
+<li>I checked whether I need permission from a landlord, board or city.</li>
+<li>I have a budget range and a target date.</li>
+<li>I reviewed the artist’s past work and artist statement.</li>
+<li>I will approve the design in writing before painting begins.</li>
+<li>I understand who prepares the wall and who finishes it.</li>
+</ul>
+<p><strong>Planning a custom mural in Calgary?</strong> Browse paintings and murals in the <a href="/gallery">Gallery</a>, read how artwork and mural pricing works on the <a href="/pricing">Pricing page</a>, then send a message through the <a href="/contact">Contact page</a> with your wall size, location and the feeling you want.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>How do I commission a mural?</h3>
+<p>Choose an artist whose style you like, share your wall details, goals and budget, review the design before painting begins, prepare the wall, and approve the finished work. The seven steps in this guide cover the full process.</p>
+<h3>How long does it take to paint a custom mural?</h3>
+<p>It depends on the size and complexity of the design, the wall preparation and the weather for exterior walls. Ask the artist for a schedule when you receive the quote.</p>
+<h3>Do I need a design before I contact a mural artist?</h3>
+<p>No. A few reference images and a clear idea of the mood are enough. The artist will prepare a design for your approval.</p>
+<h3>Can a mural be painted in a rented home or condo?</h3>
+<p>Often yes, but you should get written permission from the landlord or condo board first, and ask what happens to the mural when you move out.</p>
+<h3>How do I care for a mural?</h3>
+<p>Keep it away from harsh cleaning products and abrasive scrubbing, dust gently, and ask the artist for specific care instructions for the paint and finish used.</p>
+<h3>What should I include in my first message to a mural artist?</h3>
+<p>The wall size, whether it is inside or outside, the location, the mood or theme you want, your timeline and your budget range, plus a few photos of the wall.</p>
+
+<p><small>Sources and notes: general mural process information follows public guides from art and renovation sources, including Britannica and Art in Context. Information about the artist is from sukhkhokhar.com.</small></p>
 `,
   },
 ];
