@@ -24,7 +24,7 @@ export function AboutPageContent() {
   const tab = searchParams.get('tab') || 'statement';
 
   return (
-    <SectionPageShell>
+    <SectionPageShell silver={tab !== 'reviews'}>
       {tab === 'reviews' ? (
         <div>
           <header className="text-center mb-4">

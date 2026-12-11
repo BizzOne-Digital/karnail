@@ -911,3 +911,9 @@ svg {
   --page-silver: #e4e4e4;
   background-color: #e4e4e4;
 }
+
+/* Artist Statement page — same light silver grey as the homepage (client request) */
+.site-page-canvas:has(.silver-page) {
+  --page-silver: #e4e4e4;
+  background-color: #e4e4e4;
+}
