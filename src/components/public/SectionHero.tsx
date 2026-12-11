@@ -44,7 +44,7 @@ export function SectionHero({
           />
         </ParallaxLayer>
       ) : (
-        <div className="absolute inset-0 bg-gradient-to-br from-warm-cream via-light-canvas to-muted-beige/30" />
+        <div className="absolute inset-0 bg-gradient-to-br from-light-canvas via-light-canvas to-light-canvas" />
       )}
 
       <div className="absolute inset-0 bg-gradient-to-b from-light-canvas/30 via-white/5 to-light-canvas/70 pointer-events-none" />

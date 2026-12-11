@@ -8,8 +8,8 @@
   /* Client mockup — warm parchment page (book reviews / inner pages) */
   --page-cream: #fceed1;
   --warm-cream: #fceed1;
-  --light-canvas: var(--page-cream);
-  --page-silver: var(--page-cream);
+  --light-canvas: #e4e4e4;
+  --page-silver: #e4e4e4;
   --muted-beige: #DCC7AA;
   --aged-gold: #7A5524;
   --gold-text: #5C3D18;
