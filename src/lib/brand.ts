@@ -11,8 +11,8 @@ export const BRAND_LOGO_LEGACY = '/logo.png';
 /** Home banner — Spellbound scene with gold frame (client SS, verse overlaid in UI) */
 export const HOME_BANNER_WRAPPER = '/banner/home-banner-spellbound.jpg';
 
-/** Native asset 2400×1198 (title, artist credit and © are part of the artwork) */
-export const HOME_BANNER_ASPECT = 2400 / 1198;
+/** Native asset 2400×1196 (title, artist credit and © are part of the artwork) */
+export const HOME_BANNER_ASPECT = 2400 / 1196;
 
 export const ARTIST_STATEMENT_PORTRAIT = '/images/artist-statement-portrait.jpg';
 
