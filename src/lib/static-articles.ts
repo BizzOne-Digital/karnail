@@ -1,4 +1,5 @@
 import type { BlogPost } from '@/types';
+import { MORE_ARTICLES } from '@/lib/static-articles-more';
 
 /**
  * Articles published from code (SEO brief, Nov 2026). They are merged with the CMS blog posts
@@ -14,7 +15,7 @@ export interface StaticArticle extends BlogPost {
 const PUBLISHED = '2026-11-30T09:00:00.000Z';
 const PUBLISHED_2 = '2026-12-03T09:00:00.000Z';
 
-export const STATIC_ARTICLES: StaticArticle[] = [
+const BASE_ARTICLES: StaticArticle[] = [
   {
     _id: 'static-what-is-a-mural',
     slug: 'what-is-a-mural',
@@ -386,6 +387,8 @@ export const STATIC_ARTICLES: StaticArticle[] = [
 `,
   },
 ];
+
+export const STATIC_ARTICLES: StaticArticle[] = [...BASE_ARTICLES, ...MORE_ARTICLES];
 
 export function getStaticArticle(slug: string): StaticArticle | undefined {
   return STATIC_ARTICLES.find((a) => a.slug === slug);
