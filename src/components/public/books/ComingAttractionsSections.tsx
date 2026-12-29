@@ -73,6 +73,19 @@ function AttractionBlock({ item }: { item: AttractionItem }) {
           >
             View details
           </Link>
+          {'googleBooksUrl' in item && item.googleBooksUrl && (
+            <>
+              {' · '}
+              <a
+                href={item.googleBooksUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-artist-crimson font-bold underline text-sm"
+              >
+                Preview on Google Books
+              </a>
+            </>
+          )}
         </p>
       </div>
     </div>

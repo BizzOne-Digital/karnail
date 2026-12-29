@@ -54,6 +54,32 @@ export default async function BookDetailWindowPage({
         ))}
       </div>
 
+      {catalog.googleBooksId && (
+        <section className="mt-8 border-t border-warm-gray/30 pt-6" aria-label="Book preview">
+          <h2 className="text-center text-sm font-bold text-artist-crimson mb-3">Preview the book</h2>
+          <div className="border border-warm-gray/30 bg-white overflow-hidden">
+            <iframe
+              title={`${blurb.title} — Google Books preview`}
+              src={`https://books.google.com/books?id=${catalog.googleBooksId}&lpg=PP1&pg=PP1&output=embed`}
+              className="block w-full h-[520px] sm:h-[600px] border-0"
+              loading="lazy"
+              allowFullScreen
+            />
+          </div>
+          <p className="mt-3 text-center text-sm">
+            Preview not loading?{' '}
+            <a
+              href={`https://books.google.com/books/about/Dark_Mystery.html?id=${catalog.googleBooksId}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-artist-crimson font-bold underline"
+            >
+              Open on Google Books
+            </a>
+          </p>
+        </section>
+      )}
+
       {catalog.additionalCovers?.map((cover) => (
         <figure key={cover.src} className="mt-8 border-t border-warm-gray/30 pt-6">
           {cover.label && (

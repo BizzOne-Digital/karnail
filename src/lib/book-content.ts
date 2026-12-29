@@ -22,6 +22,8 @@ export interface BookCatalogEntry {
   coverZoom?: number;
   /** Wide spreads (e.g. full wrap) show better with contain */
   coverFit?: 'cover' | 'contain';
+  /** Google Books volume ID for the embedded preview (2013 edition only) */
+  googleBooksId?: string;
 }
 
 export const BOOK_CATALOG: BookCatalogEntry[] = [
@@ -88,6 +90,7 @@ export const BOOK_CATALOG: BookCatalogEntry[] = [
     tagline: 'I\'m a demon. I\'m a ghost…',
     coverImage: '/books/dark-mystery-i-am-a-demon-2013.png',
     coverAlt: "Dark Mystery I'm a Demon I'm a Ghost book cover",
+    googleBooksId: 'KGVrti3-5xMC',
     status: 'available',
     coverZoom: 1.08,
   },

@@ -61,6 +61,7 @@ export const PREVIOUS_PUBLICATIONS = [
     blurb: null,
     bookHref: '/books/dark-mystery-demon',
     externalUrl: 'https://www.amazon.com/s?k=Dark+Mystery+Sukh+Khokhar',
+    googleBooksUrl: 'https://books.google.com/books/about/Dark_Mystery.html?id=KGVrti3-5xMC',
     coverZoom: 1.08,
   },
   {
